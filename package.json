@@ -6,7 +6,8 @@
     "node": ">=22.12"
   },
   "scripts": {
-    "build": "python3 src/build.py",
+    "build": "echo 'Pre-built assets in public/, nothing to do'",
+    "build:full": "python3 src/build.py",
     "build:ui": "vite build",
     "typecheck": "tsc --noEmit",
     "test:architecture": "tsx --test tools/architecture.test.ts tools/access-api.test.ts tools/questionnaire-packages.test.ts",
