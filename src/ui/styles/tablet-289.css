@@ -1,0 +1,67 @@
+/* 2.89 — predictable tablet controls and a dock in the document flow. */
+@media screen {
+  .enterprise-resume-slot { position:sticky; top:var(--header-height,59px); z-index:45; background:var(--surface); flex:none; }
+  .enterprise-resume-slot:empty { display:none; }
+  .enterprise-resume-slot .enterprise-resume { position:static; margin:0; border:0; border-radius:0; box-shadow:none; padding:10px 16px; border-bottom:1px solid var(--line); border-left:4px solid #0f766e; }
+  #ent .enterprise-resume-slot { position:static; }
+  body:has([role=dialog][aria-modal=true]:not([hidden])) .enterprise-resume-slot,
+  body:has(#img,#resp,#emdr,#seance) .enterprise-resume-slot { display:none; }
+  #app .people-cards { display:contents; }
+  #app .management-nav { margin:0 0 12px; }
+  #app .management-nav a { display:inline-flex; min-height:44px; align-items:center; padding:8px 12px; }
+  body.management-page #app :is(#tabbar,#bRail,#playerChip) { display:none!important; }
+  #app .hp-actions [data-header-go=supervises] { border-style:dashed; }
+  #app .access-setup { margin-top:16px; }
+  #app .access-setup>summary { min-height:44px; padding:10px 12px; }
+  #app #v-supervises>h2 { margin:24px 0 12px; }
+  #app #v-plus .sect { margin:var(--section-gap) 0 var(--space-3); }
+  #app #v-plus .tool-list+.sect { margin-top:var(--section-gap); }
+  #app .report-readiness details { margin-top:8px; background:transparent; }
+  #app .report-readiness details>summary { min-height:44px; padding:10px 12px; cursor:pointer; }
+  #app .report-readiness .report-next { min-height:44px; font-weight:650; }
+  #app #p-accueil>.grid.g2>.card { display:flex; flex-direction:column; }
+  #app #p-accueil>.grid.g2>.card>h3 { margin:0 0 8px; }
+  #app #p-accueil>.grid.g2>.card>textarea { margin-top:auto; margin-bottom:0; }
+  #app #dashId>.idbar>div { flex:1 1 240px; min-width:0; }
+  #app #dashId>.idbar>div :is(input,select) { width:100%; min-width:0; }
+  #ent#ent button:disabled, #ent#ent button:disabled:hover { background:var(--surface2)!important; color:var(--muted)!important; border:1px dashed var(--line2)!important; cursor:not-allowed; box-shadow:none; opacity:1; }
+  #ent#ent .en-disabled-reason { margin:8px 0; font-size:14px; color:var(--muted); }
+  #ent#ent .en-disabled-reason:empty { display:none; }
+  #ent#ent .en-det>summary, #ent#ent .en-sub>summary { list-style:none; }
+  #ent#ent .en-det>summary::-webkit-details-marker, #ent#ent .en-sub>summary::-webkit-details-marker { display:none; }
+  #ent#ent .en-sub>summary { min-height:48px; }
+  #ent#ent :is(.en-det,.en-sub)>summary::after { content:'+'; margin-left:auto; font-size:20px; font-weight:400; }
+  #ent#ent :is(.en-det,.en-sub)[open]>summary::after { content:'−'; }
+  #ent#ent .en-steps-layer { position:fixed; inset:0; z-index:100; background:rgb(18 33 59 / 40%); display:flex; align-items:center; justify-content:center; padding:16px; }
+  #ent#ent .en-steps-layer[hidden] { display:none; }
+  #ent#ent .en-steps-card { position:relative; width:min(600px,100%); max-height:calc(100dvh - 32px); overflow:auto; background:var(--surface); color:var(--text); border:1px solid var(--line); border-radius:12px; padding:16px; box-shadow:var(--shadow-lg); }
+  #ent#ent .en-steps-card>h2 { cursor:default; font-weight:750; font-size:18px; padding-right:150px; list-style:none; min-height:48px; display:flex; align-items:center; }
+  #ent#ent .en-steps-close { position:absolute; right:16px; top:16px; }
+  #ent#ent .en-steps-card ol { padding:0; list-style:none; margin:12px 0; display:grid; gap:8px; }
+  #ent#ent .en-steps-card [data-act=jump] { width:100%; min-height:48px; text-align:left; padding:10px 12px; }
+  #ent#ent .en-steps-card [aria-current=step] { background:var(--accent-bg); border-color:var(--primary); }
+  #ent#ent .en-plan-link { width:100%; text-align:left; min-height:48px; margin:8px 0; }
+  #ent#ent .en-resource-filters { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:12px; margin:20px 0 8px; }
+  #ent#ent .en-resource-filters label { min-width:0; margin:0; }
+  #ent#ent .en-resource-status { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:8px 0 16px; }
+  #ent#ent .en-resource-results { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+  #ent#ent .en-resource-results .en-card { margin:0; display:flex; flex-direction:column; align-items:start; }
+  #ent#ent .en-resource-results h3 { margin:0; }
+  #ent#ent .en-resource-results button { margin-top:auto; min-height:48px; }
+  #ent#ent .en-new-logistics { display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px; }
+  #ent#ent .en-new-logistics>.en-short-fields { display:contents; }
+  #ent#ent .en-new-logistics h3 { grid-column:1/-1; margin:0; }
+  #ent#ent .en-new-logistics label { display:flex; flex-direction:column; align-self:stretch; margin:0; }
+  #ent#ent .en-new-logistics input { margin-top:auto; min-height:48px; }
+  @media(max-width:599px) {
+    #ent#ent .en-new-logistics, #ent#ent .en-resource-filters, #ent#ent .en-resource-results { grid-template-columns:minmax(0,1fr); }
+    #ent#ent .en-steps-card>h2 { padding:0; margin-bottom:8px; }
+    #ent#ent .en-steps-close { position:static; width:100%; }
+    .enterprise-resume-slot .enterprise-resume { padding:8px 12px; }
+  }
+}
+@media print { .enterprise-resume-slot, .en-resource-filters, .en-resource-status { display:none!important; } }
+@media screen {
+  #ent#ent #en-live-plan>.en-steps-close { width:auto; margin:0; left:auto; transform:none; }
+  @media(max-width:599px) { #ent#ent #en-live-plan>.en-steps-close { width:100%; } }
+}

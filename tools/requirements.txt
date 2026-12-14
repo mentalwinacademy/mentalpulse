@@ -1,0 +1,2 @@
+# Outils de contrôle (facultatifs pour l'application, requis pour sh tools/check.sh complet)
+playwright>=1.45,<2

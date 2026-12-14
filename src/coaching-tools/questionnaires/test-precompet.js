@@ -1,0 +1,118 @@
+  /* =====================================================================
+     TEST : PRÉPARATION À LA COMPÉTITION (entretien écrit avant une échéance précise, fourni par Darius : Bilan Pré-compétition.xlsx).
+     10 questions (réponse écrite + note de 0 à 10) en 5 blocs, thermomètre 0 à 10, et une section d'ouverture sans note (échéance, objectifs
+     de résultat, de performance et de processus ; `noNum`, `noCR`, `noScale`). Seuils de son fichier : 7 et plus fort, 5-6 à surveiller, 4 et moins
+     axe de progression. Pas de score global. 12 sports : « compétition » -> {{cadre}} ; formulations par famille pour l'adversaire, la stratégie et
+     le plan B (collectif : équipe adverse ; précision : parcours / conditions ; endurance : concurrents / épreuve ; raquette et combat : adversaire).
+     Cabinet (« échéance », « situation à enjeu ») : variantes écrites par l'appli, à relire.
+     ===================================================================== */
+  (function(){
+    function sec(id,title,items){return {id:id,title:title,items:items}}
+    TM.register({
+      id:'precompet',
+      title:{base:"Préparation à la compétition",cabinet:"Préparation à une échéance", coach: "Préparation à une échéance"},
+      subtitle:"Entretien écrit avant une échéance précise",
+      description:{base:"10 questions en 5 blocs avant une compétition : préparation, forces et faiblesses, adversaires et stratégie, maîtrise mentale, objectifs et plan B. Réponse écrite et note de 0 à 10.",
+        cabinet:"10 questions en 5 blocs avant une échéance importante : préparation, forces et faiblesses, contexte et stratégie, maîtrise mentale, objectifs et plan B. Réponse écrite et note de 0 à 10.", coach: "10 questions en 5 blocs avant une échéance importante : préparation, forces et faiblesses, contexte et stratégie, maîtrise mentale, objectifs et plan B. Réponse écrite et note de 0 à 10."},
+      duration:'25 à 40 min',
+      instructions:"Lis chaque question, écris ta réponse dans la zone de texte, puis note ta maîtrise de 0 à 10.",
+      scale:{min:0,max:10},
+      thresholds:{strong:7,weak:4},
+      noGlobal:true,
+      scoreNote:"",
+      thermometer:{label:{base:"Comment te sens-tu en ce moment, globalement, avant cette compétition ?",cabinet:"Comment te sens-tu en ce moment, globalement, avant cette échéance ?", coach: "Comment te sens-tu en ce moment, globalement, avant cette échéance ?"},min:0,max:10,low:'très mal',high:'excellent'},
+      aiContext:"Entretien écrit de préparation à une compétition (ou échéance), en 10 questions notées de 0 à 10 : préparation globale, confiance, exploitation des forces, lucidité sur les faiblesses, analyse de l'adversaire ou du contexte, stratégie, maîtrise mentale, routines de gestion émotionnelle, clarté des objectifs, résilience et plan B. Les objectifs de résultat, de performance et de processus sont recueillis en texte. Seuils : 7 et plus fort, 5-6 à surveiller, 4 et moins axe de progression. Formuler des hypothèses à explorer avant l'échéance, jamais un diagnostic.",
+      sections:[
+        {id:'ouv',noNum:true,noCR:true,title:{base:"Ma compétition",cabinet:"Mon échéance", coach: "Mon échéance"},items:[
+          {id:'o0',code:'O1',label:'Échéance',short:'Échéance',unscored:true,noScale:true,textOptional:true,prompt:{base:"Date, lieu et niveau de la compétition",cabinet:"Date, lieu et enjeu de l'échéance", coach: "Date, lieu et enjeu de l'échéance"},textPlaceholder:'Ta réponse…'},
+          {id:'o1',code:'O2',label:'Objectif de résultat',short:'Objectif résultat',unscored:true,noScale:true,textOptional:true,prompt:"Objectif principal (résultat visé)"},
+          {id:'o2',code:'O3',label:'Objectif de performance',short:'Objectif performance',unscored:true,noScale:true,textOptional:true,prompt:"Objectif de performance (mesure personnelle)"},
+          {id:'o3',code:'O4',label:'Objectif de processus',short:'Objectif processus',unscored:true,noScale:true,textOptional:true,prompt:"Objectif de processus (ce que je contrôle)"}]},
+        sec('prep',{base:"Préparation mentale et physique",cabinet:"Préparation", coach: "Préparation"},[
+          {id:'q1',code:'Q1',label:'Préparation globale',short:'Préparation',
+            prompt:{base:"Comment je me prépare à cette compétition ? (physique, mental, logistique)",cabinet:"Comment je me prépare à cette échéance ? (physique, mental, logistique)", coach: "Comment je me prépare à cette échéance ? (physique, mental, logistique)"},
+            hint:"Décris ta routine : échauffement, sommeil, alimentation, visualisation, matériel... Qu'as-tu mis en place ?",
+            scaleTitle:'Préparation globale',low:'aucune routine',high:'préparation optimale',
+            levers:{weak:"poser une routine simple de la veille au jour J (sommeil, repas, échauffement, matériel)."},
+            followUp:"Qu'est-ce qui est déjà en place, et qu'est-ce qui manque pour que tu te sentes prêt ?"},
+          {id:'q2',code:'Q2',label:'Confiance en soi',short:'Confiance',
+            prompt:"Quel est mon niveau de confiance en moi aujourd'hui ? Qu'est-ce qui l'alimente ou le fragilise ?",
+            hint:"Qu'est-ce qui te donne confiance ? Qu'est-ce qui génère du doute ?",
+            scaleTitle:'Confiance en soi',low:'très fragile',high:'confiance solide',
+            levers:{weak:"rassembler des preuves de réussite récentes et identifier ce qui nourrit le doute."},
+            followUp:"Quelle situation récente te prouve que tu en es capable ?"}]),
+        sec('forces','Mes forces et faiblesses',[
+          {id:'q3',code:'Q3',label:'Exploitation des ressources',short:'Forces',
+            prompt:{base:"Quelles sont mes forces que je vais pouvoir utiliser pendant {{cadre}} ?",cabinet:"Quelles sont mes forces que je vais pouvoir utiliser dans cette situation ?", coach: "Quelles sont mes forces que je vais pouvoir utiliser dans cette situation ?"},
+            hint:{base:"Liste tes 3 à 5 points forts : technique, physique, mental, tactique... Sur quoi vas-tu t'appuyer ?",cabinet:"Liste tes 3 à 5 points forts : compétences, expérience, mental, préparation... Sur quoi vas-tu t'appuyer ?", coach: "Liste tes 3 à 5 points forts : compétences, expérience, mental, préparation... Sur quoi vas-tu t'appuyer ?"},
+            scaleTitle:'Exploitation des ressources',low:'aucune lucidité',high:'forces très claires',
+            levers:{weak:"nommer 3 forces concrètes et décider comment les mobiliser le jour J."},
+            followUp:"Quelle force vas-tu mettre en avant en premier, et comment ?"},
+          {id:'q4',code:'Q4',label:'Lucidité sur les lacunes',short:'Faiblesses',
+            prompt:{base:"Quelles sont mes faiblesses à surveiller et compenser pendant {{cadre}} ?",cabinet:"Quelles sont mes faiblesses à surveiller et compenser dans cette situation ?", coach: "Quelles sont mes faiblesses à surveiller et compenser dans cette situation ?"},
+            hint:"Nomme tes 2 ou 3 points à risque. Quelle stratégie as-tu préparée pour les gérer ou les compenser ?",
+            scaleTitle:'Lucidité sur les lacunes',low:'aveugle à ses limites',high:'très lucide et stratégique',
+            levers:{weak:"identifier 2 points à risque et préparer pour chacun une réponse « si… alors… »."},
+            followUp:"Quel est ton point à risque principal, et que feras-tu s'il se manifeste ?"}]),
+        sec('adv',{base:"Adversaires et stratégie",collectif:"Équipe adverse et stratégie",precision:"Conditions et stratégie",endurance:"Concurrents, épreuve et stratégie",cabinet:"Contexte et stratégie", coach: "Contexte et stratégie"},[
+          {id:'q5',code:'Q5',label:{base:'Analyse de l\'adversaire',collectif:"Analyse de l'équipe adverse",precision:'Analyse des conditions',endurance:"Analyse de l'épreuve",cabinet:'Analyse du contexte', coach: 'Analyse du contexte'},short:{base:'Adversaire',collectif:'Équipe adverse',precision:'Conditions',endurance:'Épreuve',cabinet:'Contexte', coach: 'Contexte'},
+            prompt:{base:"Quelles sont les forces et les faiblesses de mes adversaires ?",
+              collectif:"Quelles sont les forces et les faiblesses de l'équipe adverse ?",
+              precision:"Quels sont les atouts et les pièges du lieu et des conditions, et quel est le niveau de mes concurrents ?",
+              endurance:"Quelles sont les forces et les faiblesses de mes concurrents, et les particularités de l'épreuve (parcours, conditions) ?",
+              cabinet:"Qui ou quoi pèse dans cette situation (interlocuteurs, concurrents, contraintes) ? Quels sont leurs atouts et leurs points faibles ?", coach: "Qui ou quoi pèse dans cette situation (interlocuteurs, concurrents, contraintes) ? Quels sont leurs atouts et leurs points faibles ?"},
+            hint:{base:"Qu'est-ce qui les rend dangereux ? Quelles sont leurs failles ? Comment comptes-tu les exploiter ?",
+              precision:"Qu'est-ce qui peut te piéger (parcours, vent, rythme, ambiance) ? Où peux-tu gagner des points ?",
+              endurance:"Qu'est-ce qui peut te piéger (profil, conditions, rythme des autres) ? Où peux-tu faire la différence ?",
+              cabinet:"Qu'est-ce qui peut te mettre en difficulté ? Sur quoi peux-tu t'appuyer ?", coach: "Qu'est-ce qui peut te mettre en difficulté ? Sur quoi peux-tu t'appuyer ?"},
+            scaleTitle:{base:"Analyse de l'adversaire",collectif:"Analyse de l'équipe adverse",precision:"Analyse des conditions",endurance:"Analyse de l'épreuve",cabinet:"Analyse du contexte", coach: "Analyse du contexte"},low:'aucune analyse',high:'analyse très complète',
+            levers:{weak:"rassembler 3 informations utiles (forces, failles, conditions) et en tirer une consigne pour le jour J."},
+            followUp:"Quelle faille ou quel point d'appui as-tu repéré, et comment l'utilises-tu ?"},
+          {id:'q6',code:'Q6',label:'Préparation tactique',short:'Stratégie',
+            prompt:{base:"Quelle stratégie vais-je adopter face à mes adversaires pour maximiser mes chances ?",
+              collectif:"Quel plan de jeu vais-je adopter face à l'équipe adverse pour maximiser mes chances ?",
+              precision:"Quelle stratégie vais-je adopter pour jouer l'épreuve et gérer les conditions (choix, risques à prendre ou à éviter) ?",
+              endurance:"Quelle stratégie vais-je adopter pour gérer mon effort et face aux concurrents (allure, relances, moments clés) ?",
+              cabinet:"Quelle stratégie vais-je adopter pour aborder cette situation et maximiser mes chances ?", coach: "Quelle stratégie vais-je adopter pour aborder cette situation et maximiser mes chances ?"},
+            hint:{base:"Plan de jeu, ajustements tactiques, adaptations selon le déroulement... Comment vas-tu aborder l'épreuve ?",
+              cabinet:"Plan d'action, ajustements, adaptations selon le déroulement... Comment vas-tu aborder la situation ?", coach: "Plan d'action, ajustements, adaptations selon le déroulement... Comment vas-tu aborder la situation ?"},
+            scaleTitle:'Préparation tactique',low:'aucune stratégie',high:'plan clair et adapté',
+            levers:{weak:"écrire un plan en 3 temps (début, milieu, fin) avec un ajustement prévu si ça se passe autrement."},
+            followUp:"Quel est ton plan en quelques mots, et quel ajustement as-tu prévu ?"}]),
+        sec('mental','Maîtrise mentale',[
+          {id:'q7',code:'Q7',label:'Maîtrise mentale',short:'Maîtrise',
+            prompt:{base:"Quels éléments dois-je maîtriser pendant {{cadre}} : pensées, comportements, pression, environnement, arbitrage... ?",
+              combat:"Quels éléments dois-je maîtriser pendant {{cadre}} : pensées, comportements, pression, environnement, arbitrage... ?",
+              cabinet:"Quels éléments dois-je maîtriser dans cette situation : pensées, comportements, pression, environnement, imprévus... ?", coach: "Quels éléments dois-je maîtriser dans cette situation : pensées, comportements, pression, environnement, imprévus... ?"},
+            hint:"Qu'est-ce qui peut te faire sortir de ton jeu ? Quels déclencheurs de stress as-tu identifiés ? Comment les gères-tu ?",
+            scaleTitle:'Maîtrise mentale',low:'aucun contrôle',high:'maîtrise complète',
+            levers:{weak:"lister 2 déclencheurs de stress et choisir une réponse concrète pour chacun."},
+            followUp:"Quel est ton principal déclencheur de stress, et que fais-tu quand il arrive ?"},
+          {id:'q8',code:'Q8',label:'Gestion émotionnelle',short:'Routines',
+            prompt:{base:"Quelles sont mes routines de gestion du stress et de recentrage que j'utilise avant et pendant {{cadre}} ?",cabinet:"Quelles sont mes routines de gestion du stress et de recentrage que j'utilise avant et pendant cette situation ?", coach: "Quelles sont mes routines de gestion du stress et de recentrage que j'utilise avant et pendant cette situation ?"},
+            hint:"Respiration, mot-clé, geste rituel, visualisation... Quelles techniques maîtrises-tu vraiment en situation de pression ?",
+            scaleTitle:'Gestion émotionnelle',low:'pas de routine',high:'routines solides et testées',
+            levers:{weak:"choisir une routine courte (respiration, mot-clé, geste) et la tester avant l'échéance."},
+            followUp:"Quelle routine as-tu déjà testée sous pression, et qu'est-ce qu'elle t'a apporté ?"}]),
+        sec('obj',{base:"Objectifs et résilience",cabinet:"Objectifs et résilience", coach: "Objectifs et résilience"},[
+          {id:'q9',code:'Q9',label:'Clarté des objectifs',short:'Objectifs',
+            prompt:{base:"Mes objectifs pour cette compétition sont-ils clairs, réalistes et vraiment motivants pour moi ?",cabinet:"Mes objectifs pour cette échéance sont-ils clairs, réalistes et vraiment motivants pour moi ?", coach: "Mes objectifs pour cette échéance sont-ils clairs, réalistes et vraiment motivants pour moi ?"},
+            hint:{base:"Objectif de résultat, de performance, de processus : lequel te mobilise le plus ? Pourquoi cette compétition compte-t-elle pour toi ?",cabinet:"Objectif de résultat, de performance, de processus : lequel te mobilise le plus ? Pourquoi cette échéance compte-t-elle pour toi ?", coach: "Objectif de résultat, de performance, de processus : lequel te mobilise le plus ? Pourquoi cette échéance compte-t-elle pour toi ?"},
+            scaleTitle:'Clarté des objectifs',low:'flou total',high:'objectifs précis et motivants',
+            levers:{weak:"reformuler les objectifs de façon précise, réaliste et mesurable, avec un objectif de processus."},
+            followUp:"Lequel de tes trois objectifs te mobilise le plus, et pourquoi ?"},
+          {id:'q10',code:'Q10',label:'Résilience et plan B',short:'Plan B',
+            prompt:"Quel est mon plan B si ça ne se passe pas comme prévu ? Comment vais-je réagir face à l'adversité ?",
+            hint:{base:"Si ça démarre mal, si tu es blessé, si les conditions sont mauvaises... Qu'as-tu préparé mentalement pour rester dans la compétition ?",
+              raquette:"Si tu perds un set, si tu es blessé, si les conditions sont mauvaises... Qu'as-tu préparé mentalement pour rester dans le match ?",
+              collectif:"Si vous êtes menés, si l'arbitrage t'agace, si un partenaire se blesse... Qu'as-tu préparé mentalement pour rester dans le match ?",
+              precision:"Si tu rates un coup important, si la météo change, si le matériel pose problème... Qu'as-tu préparé mentalement pour rester dans l'épreuve ?",
+              combat:"Si tu perds une reprise, si tu es touché, si le plan ne marche pas... Qu'as-tu préparé mentalement pour rester dans le combat ?",
+              endurance:"Si tu es dans le dur, si tu pars trop vite, si les conditions sont mauvaises... Qu'as-tu préparé mentalement pour rester dans la course ?",
+              cabinet:"Si tu perds le fil, si on t'interrompt, si les conditions changent... Qu'as-tu préparé mentalement pour rester dans la situation ?", coach: "Si tu perds le fil, si on t'interrompt, si les conditions changent... Qu'as-tu préparé mentalement pour rester dans la situation ?"},
+            scaleTitle:'Résilience / plan B',low:'aucun plan de secours',high:'très bien préparé aux imprévus',
+            levers:{weak:"préparer 2 scénarios difficiles et la première action à faire dans chacun."},
+            followUp:"Quel imprévu redoutes-tu le plus, et quelle est ta première action ?"}])
+      ]
+    });
+  })();

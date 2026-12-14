@@ -1,0 +1,58 @@
+name: controle
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer les dépendances frontend
+        run: npm ci
+      - name: Installer Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tools/requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Contrôle (build, dérive, syntaxe, version, cotation, fumée)
+        run: sh tools/check.sh
+  complet:
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && contains(github.event.pull_request.labels.*.name, 'controle-complet'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      CI: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Installer les dépendances frontend
+        run: npm ci
+      - name: Installer Playwright
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r tools/requirements.txt
+          python -m playwright install --with-deps chromium
+          npm install --prefix tools --ignore-scripts
+          npx --prefix tools playwright install --with-deps chromium
+      - name: Contrôle complet (écrans mobile / sombre / bureau, tous les tests)
+        run: sh tools/check.sh full

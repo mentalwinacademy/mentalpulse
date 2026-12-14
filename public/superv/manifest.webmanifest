@@ -1,0 +1,32 @@
+{
+  "id": "/superv/",
+  "name": "Mon accompagnement - Mental Win",
+  "short_name": "Accompagnement",
+  "description": "Espace du coach accompagné : trame, tests, documents et outils.",
+  "lang": "fr",
+  "start_url": "/superv/",
+  "scope": "/superv/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#1f4a6b",
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

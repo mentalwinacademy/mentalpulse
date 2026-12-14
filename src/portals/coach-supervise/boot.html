@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><link rel="manifest" href="/superv/manifest.webmanifest"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><title>Outils d'accompagnement</title><link rel="icon" href="/icon-192.png">
+<style>
+:root{--bg:#fff;--fg:#1c1c1e;--muted:#6b6b72;--card:#f4f4f6;--bad:#b3261e}
+@media(prefers-color-scheme:dark){:root{--bg:#141417;--fg:#f2f2f4;--muted:#a0a0a8;--card:#202026;--bad:#f2807a}}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+#sup-app{max-width:760px;margin:0 auto;padding:20px 16px}
+.sup-boot{background:var(--card);border-radius:12px;padding:16px;margin-top:16px}.sup-boot.bad{color:var(--bad)}
+</style></head><body>
+<input type="hidden" id="f-sport" value="">
+<main id="sup-app"><img src="/logo-mental-win.png" alt="Mental Win Academy" width="93" height="60" style="display:block;margin:0 0 12px"><h1 style="font-size:22px;margin:0 0 6px">Outils d'accompagnement</h1><p style="color:var(--muted);margin:0">Mental Win</p><div class="sup-boot" id="sup-boot" role="status" aria-live="polite">Vérification de ton accès…</div></main>
+<script src="/%%COACH_ASSET%%"></script>
+<script src="/%%RESP_ASSET%%"></script>
+<script>
+/* Page des coachs accompagnés : le lien personnel (…/superv/#<code>) est contrôlé à chaque ouverture par le serveur, qui n'envoie les outils qu'à un accès actif.
+   Le lien peut contenir, après « ~ », la clé de chiffrement des retours à l'accompagnant (jamais envoyée au serveur). Le code (et la clé) sont gardés dans localStorage de cet appareil pour rouvrir la page sans le lien ; ouvrir un autre lien les remplace. Rien n'est mis en cache. */
+(function(){
+  /* 5.12.133 : aperçu pour Darius (lien « #!<code>~<clé> » ouvert depuis le dossier) : rien n'est écrit dans le stockage de cet appareil (stockage de l'onglet seulement,
+     effacé à la fermeture), aucun envoi (acceptation des conditions, paiement, dépôts, copie de sauvegarde), la copie de sauvegarde de la personne n'est pas lue, et le serveur
+     ne compte pas l'ouverture. On voit ce que le serveur sert à la personne (à faire, mois, programme, documents, protocole), avec un appareil vierge. */
+  var AP='adnwin_apercu',apercu='',assist=false,h0=(location.hash||'').replace(/^#/,'').trim();
+  try{if(h0.charAt(0)==='!'||h0.charAt(0)==='@'){assist=h0.charAt(0)==='@';apercu=h0.slice(1);try{if(assist)sessionStorage.setItem('adnwin_assist','1');else sessionStorage.removeItem('adnwin_assist')}catch(e){}var ks=[];for(var i=0;i<sessionStorage.length;i++){var kk=sessionStorage.key(i);if(kk&&kk.indexOf('ap:')===0)ks.push(kk)}if(sessionStorage.getItem('ap:__keep')){sessionStorage.removeItem('ap:__keep');ks=[]}ks.forEach(function(x){sessionStorage.removeItem(x)});sessionStorage.setItem(AP,apercu);history.replaceState(null,'',location.pathname+'#/')}else{apercu=sessionStorage.getItem(AP)||'';assist=!!apercu&&sessionStorage.getItem('adnwin_assist')==='1'}}catch(e){}
+  var APADM='';if(apercu)try{APADM=localStorage.getItem('adnwin_supadmin')||''}catch(e){}
+  if(apercu){
+    var SS=window.sessionStorage,shim={getItem:function(k){return SS.getItem('ap:'+k)},setItem:function(k,v){SS.setItem('ap:'+k,String(v))},removeItem:function(k){SS.removeItem('ap:'+k)},clear:function(){},key:function(n){var a=[];for(var i=0;i<SS.length;i++){var x=SS.key(i);if(x.indexOf('ap:')===0)a.push(x.slice(3))}return a[n]===undefined?null:a[n]}};
+    Object.defineProperty(shim,'length',{get:function(){var n=0;for(var i=0;i<SS.length;i++)if(SS.key(i).indexOf('ap:')===0)n++;return n}});
+    try{Object.defineProperty(window,'localStorage',{value:shim,configurable:true})}catch(e){}
+    var F0=window.fetch.bind(window),BLOCK=assist?{cgu:1,pay:1,dep:1}:{cgu:1,pay:1,dep:1,sput:1};
+    window.fetch=function(u,o){var url=String(u&&u.url||u),m=(o&&o.method||'GET').toUpperCase(),op=(url.match(/\/api\/sup\/([a-z]+)/)||[])[1];
+      function fake(j,st){window.__apNote&&window.__apNote();return Promise.resolve(new Response(JSON.stringify(j),{status:st||200,headers:{'Content-Type':'application/json'}}))}
+      if(op&&BLOCK[op]){if(op==='cgu'){var v='';try{v=JSON.parse(o.body).v}catch(e){}return fake({ok:1,cgu:{v:v,at:Date.now()}})}if(op==='pay')return fake({e:'apercu'},409);return fake({ok:1,at:Date.now()})}
+      if(/\/api\/box/.test(url)&&m!=='GET')return fake({ok:1});
+      if(assist&&op==='coach'){try{if(JSON.parse(o.body).act==='rdel')return fake({ok:1})}catch(e){}}
+      if(op&&o&&typeof o.body==='string'){try{var bj=JSON.parse(o.body),hd=Object.assign({},o.headers||{});if(!assist||op==='app'){bj.apercu=1;if(assist)bj.assist=1;if(APADM)hd['X-Admin']=APADM}o=Object.assign({},o,{body:JSON.stringify(bj),headers:hd})}catch(e){}}
+      return F0(u,o)};
+    var bar=document.createElement('div');bar.id='ap-bar';bar.setAttribute('role','status');
+    bar.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99999;background:#5b2a86;color:#fff;font:14px/1.35 system-ui,sans-serif;padding:8px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;box-shadow:0 -2px 8px rgba(0,0,0,.25)';
+    window.__apBase=assist?'Tu agis à sa place : ses données et ses envois sont réels. Le coach voit ton intervention. Rien de ce que ses athlètes déposent n’est effacé.':'Aperçu en lecture seule : rien n’est enregistré ni envoyé.';if(assist)bar.style.background='#8a1c1c';bar.innerHTML='<span id="ap-txt">'+window.__apBase+'</span><button type="button" style="min-height:36px;padding:4px 12px;border-radius:8px;border:0;background:#fff;color:#5b2a86;font-weight:600" id="ap-close" onclick="window.__apClose()">Fermer</button>';
+    document.addEventListener('DOMContentLoaded',function(){document.body.appendChild(bar)});if(document.body)document.body.appendChild(bar);document.documentElement.classList.add('ap-mode');var apH=function(){var hh=bar.offsetHeight||56;document.documentElement.style.setProperty('--ap-h',hh+'px');document.documentElement.style.paddingBottom=hh+'px'};apH();addEventListener('resize',apH);document.addEventListener('DOMContentLoaded',apH);
+    /* 5.12.167 : sur tablette ou depuis l'appli installée, le navigateur refuse souvent qu'une page ferme son onglet : on le détecte et on dit comment revenir */
+    window.__apClose=function(){try{sessionStorage.removeItem('adnwin_apercu')}catch(e){}try{window.close()}catch(e){}setTimeout(function(){if(window.closed)return;var t=document.getElementById('ap-txt'),b=document.getElementById('ap-close');clearTimeout(window.__apT);window.__apBase='Le navigateur ne laisse pas l’appli fermer cet aperçu. Ferme-le toi-même : « OK » ou « Terminé » en haut de l’écran, ou la croix de l’onglet.';if(t)t.textContent=window.__apBase;if(b)b.hidden=true},350)};
+    window.__apNote=function(){var t=document.getElementById('ap-txt');if(t){t.textContent='Aperçu : cette action n’a rien envoyé (elle aurait été transmise depuis son appareil).';clearTimeout(window.__apT);window.__apT=setTimeout(function(){t.textContent=window.__apBase},4000)}};
+  }
+  var K='adnwin_supcode',boot=document.getElementById('sup-boot'),h=apercu?'':(location.hash||'').replace(/^#/,'').trim(),c='',ek='',previous='';try{previous=apercu?'':localStorage.getItem(K)||''}catch(e){};
+  if(apercu){var pa=apercu.split('~');c=pa[0];ek=(pa[1]||'').slice(0,64)}
+  function msg(t,bad){boot.textContent=t;boot.className='sup-boot'+(bad?' bad':'');if(bad){var help=document.createElement('p');help.textContent='Besoin d’aide ? Contacte ton accompagnant ou darius@mentalwin.fr.';boot.appendChild(help);var retry=document.createElement('button');retry.type='button';retry.textContent='Réessayer';retry.style.cssText='min-height:44px;padding:8px 16px';retry.onclick=function(){location.reload()};boot.appendChild(retry)}}
+  if(!apercu)try{
+    if(h&&h.charAt(0)!=='/'){var p=h.split('~');c=p[0];ek=(p[1]||'').slice(0,64);localStorage.setItem(K,c);if(ek)localStorage.setItem('adnwin_supkey',ek);else localStorage.removeItem('adnwin_supkey');history.replaceState(null,'',location.pathname+'#/')}
+    else{c=localStorage.getItem(K)||'';ek=localStorage.getItem('adnwin_supkey')||'';try{var pc=sessionStorage.getItem('adnwin_parcode');if(pc&&!c){var pp=pc.split('~');c=pp[0];ek=(pp[1]||'').slice(0,64)}}catch(e){}}
+  }catch(e){if(h&&h.charAt(0)!=='/'){var p2=h.split('~');c=p2[0];ek=(p2[1]||'').slice(0,64)}}
+  if(!c){msg('Ouvre le lien personnel que ton accompagnateur t\'a envoyé.',true);return}
+  var abort=new AbortController(),timer=setTimeout(function(){abort.abort()},12000);
+  /* 5.12.142 : espace parent : le serveur exige un code (choisi à la première ouverture) ; le lien n'est pas gardé sur l'appareil (onglet seulement),
+     rien n'est enregistré hors de l'onglet, le code est ajouté à chaque appel et n'est gardé qu'en mémoire. */
+  var PIN='';
+  function parForget(){try{localStorage.removeItem(K);localStorage.removeItem('adnwin_supkey');sessionStorage.setItem('adnwin_parcode',c+(ek?'~'+ek:''))}catch(e){}}
+  function parAsk(j){
+    parForget();clearTimeout(timer);
+    var setup=j.setup===1;boot.className='sup-boot';boot.innerHTML='';
+    if(j.e==='pinbloque'){msg('Trop de codes erronés : ton espace est bloqué. Demande à Darius de réinitialiser ton code (darius@mentalwin.fr).',true);return}
+    var f=document.createElement('form'),p=document.createElement('p'),i1=document.createElement('input'),i2=document.createElement('input'),b=document.createElement('button'),m=document.createElement('p');
+    p.textContent=setup?'Première ouverture : choisis un code de 4 à 8 chiffres. Il te sera demandé à chaque visite. Ne le donne à personne, y compris à ton enfant.':'Saisis ton code pour ouvrir ton espace.';
+    [i1,i2].forEach(function(i){i.type='password';i.inputMode='numeric';i.autocomplete='off';i.pattern='[0-9]{4,8}';i.maxLength=8;i.required=true;i.style.cssText='display:block;font-size:20px;letter-spacing:4px;padding:8px;margin:6px 0;width:12em;max-width:100%'});
+    i1.setAttribute('aria-label',setup?'Code choisi':'Code');i2.setAttribute('aria-label','Code à nouveau');i2.placeholder='à nouveau';
+    b.type='submit';b.textContent=setup?'Enregistrer mon code':'Ouvrir';b.style.cssText='min-height:44px;padding:8px 16px;margin-top:6px';m.setAttribute('role','alert');
+    if(j.reste)m.textContent='Code incorrect. Encore '+j.reste+' essai'+(j.reste>1?'s':'')+' avant blocage.';
+    f.appendChild(p);f.appendChild(i1);if(setup)f.appendChild(i2);f.appendChild(b);f.appendChild(m);boot.appendChild(f);i1.focus();
+    f.onsubmit=function(ev){ev.preventDefault();var v=i1.value.trim();
+      if(!/^\d{4,8}$/.test(v)){m.textContent='4 à 8 chiffres.';return}
+      if(setup&&v!==i2.value.trim()){m.textContent='Les deux codes ne sont pas identiques.';return}
+      b.disabled=true;
+      (setup?fetch('/api/sup/pin',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({c:c,pin:v}),cache:'no-store'}).then(function(r){if(!r.ok&&r.status!==409)throw new Error('pin')}):Promise.resolve())
+      .then(function(){PIN=v;go()}).catch(function(){b.disabled=false;m.textContent='Enregistrement impossible. Réessaie.'})};
+  }
+  function parSession(){
+    var SS=window.sessionStorage,pre='pa:',shim={getItem:function(k){return SS.getItem(pre+k)},setItem:function(k,v){SS.setItem(pre+k,String(v))},removeItem:function(k){SS.removeItem(pre+k)},clear:function(){},key:function(n){var a=[];for(var i=0;i<SS.length;i++){var x=SS.key(i);if(x.indexOf(pre)===0)a.push(x.slice(pre.length))}return a[n]===undefined?null:a[n]}};
+    Object.defineProperty(shim,'length',{get:function(){var n=0;for(var i=0;i<SS.length;i++)if(SS.key(i).indexOf(pre)===0)n++;return n}});
+    try{Object.defineProperty(window,'localStorage',{value:shim,configurable:true})}catch(e){}
+    if(PIN){var F1=window.fetch.bind(window);window.fetch=function(u,o){var url=String(u&&u.url||u);if(/\/api\/sup\//.test(url)&&o&&typeof o.body==='string'){try{var bj=JSON.parse(o.body);bj.pin=PIN;o=Object.assign({},o,{body:JSON.stringify(bj)})}catch(e){}}return F1(u,o)}}
+    var bar=document.createElement('div');bar.style.cssText='position:fixed;right:10px;bottom:10px;z-index:99998';
+    var bt=document.createElement('button');bt.type='button';bt.textContent='Fermer';bt.title='Ferme ton espace : rien ne reste sur cet appareil';bt.style.cssText='min-height:40px;padding:6px 14px;border-radius:20px;border:1px solid #999;background:#fff;color:#222';
+    bt.onclick=function(){try{var ks=[];for(var i=0;i<SS.length;i++)ks.push(SS.key(i));ks.forEach(function(x){if(x.indexOf(pre)===0||x==='adnwin_parcode')SS.removeItem(x)})}catch(e){}document.body.innerHTML='<p style="font:16px system-ui;padding:24px">Espace fermé. Rouvre-le avec le lien reçu par mail.</p>';try{history.replaceState(null,'',location.pathname)}catch(e){}};
+    bar.appendChild(bt);document.body.appendChild(bar);
+  }
+  function go(){
+  fetch('/api/sup/app',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(apercu?{c:c,apercu:1}:(PIN?{c:c,pin:PIN}:{c:c})),cache:'no-store',signal:abort.signal}).then(function(r){return r.json().then(function(j){return [r.status,j]})}).then(async function(x){
+    var j=x[1];
+    if(x[0]===403&&j&&j.par&&(j.e==='pin'||j.e==='pinbloque')){parAsk(j);return}
+    if(x[0]===200&&j.ok){
+      if(j.par&&!apercu){parForget();parSession();previous=''}
+      var scope=c;if(apercu)previous='';
+      if(window.crypto&&crypto.subtle){var digest=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c));scope=Array.from(new Uint8Array(digest)).map(function(n){return n.toString(16).padStart(2,'0')}).join('')}
+      // Nouveau lien sur un appareil qui garde les données de l'ancien accès (rangées sous l'empreinte de l'ancien code) : reprise proposée, jamais automatique, sans effacer l'ancien rangement.
+      if(previous&&previous!==c&&window.crypto&&crypto.subtle){try{
+        var pd=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(previous)),pscope=Array.from(new Uint8Array(pd)).map(function(n){return n.toString(16).padStart(2,'0')}).join('');
+        var pk=['adnwin_sup_store','adnwin_sup_trame','adnwin_sup_pb','adnwin_sup_sent','adnwin_sup_sent_at','adnwin_sup_sign','adnwin_sup_cgu','adnwin_sup_tr_step','adnwin_sup_backup_at'],had=pk.some(function(k){try{var o=localStorage.getItem(k+':'+pscope);return o!==null&&o!=='{}'&&o!=='[]'}catch(e){return false}}),fresh=pk.every(function(k){try{return localStorage.getItem(k+':'+scope)===null}catch(e){return true}});
+        if(had&&fresh&&confirm('Tu as déjà des données sur cet appareil avec ton ancien lien. Les reprendre avec ce nouveau lien ?\n\nOK : je les reprends (c\u2019est mon propre accès renouvelé).\nAnnuler : je pars de zéro (l\u2019ancien rangement reste sur l\u2019appareil).'))pk.forEach(function(k){try{var o=localStorage.getItem(k+':'+pscope);if(o!==null)localStorage.setItem(k+':'+scope,o)}catch(e){}})
+      }catch(e){}}
+      // Migration seulement pour l'accès précédemment ouvert sur cet appareil.
+      var migration='adnwin_sup_migrated:'+scope;var migrated=false;try{migrated=!!localStorage.getItem(migration)}catch(e){}
+      if(!migrated&&previous===c){['adnwin_sup_store','adnwin_sup_trame','adnwin_sup_pb','adnwin_sup_sent','adnwin_sup_sent_at','adnwin_sup_sign','adnwin_sup_cgu','adnwin_sup_tr_step'].forEach(function(k){try{var old=localStorage.getItem(k);if(old!==null&&localStorage.getItem(k+':'+scope)===null)localStorage.setItem(k+':'+scope,old)}catch(e){}})}
+      try{localStorage.setItem(migration,'1')}catch(e){}
+      window.__SUP={apercu:!!apercu,code:c,scope:scope,nom:j.nom,niveau:j.niveau,exp:j.exp,tests:j.tests,cgu:j.cgu||null,coach:j.coach||null,athl:j.athl||0,identOk:!!j.identOk,fil:!!j.fil,csp:!!j.csp,todo:j.todo||null,interv:j.interv||null,assist:assist,impaye:!!j.impaye,payable:!!j.payable,essai:j.essai||null,offre:j.offre||'super',mois:j.mois||null,af:j.af||null,pq:j.pq||null,mineur:j.mineur===true,fiche:j.fiche||'',ficheAt:j.ficheAt||0,groupes:j.groupes!==false,autonomie:j.autonomie===true,parc:j.parc==='ancien'?'ancien':'nouveau',sk:j.sk||0,key:ek};
+      if(j.par)window.__SUP.par=true;
+      var st=document.createElement('style');st.textContent=j.css;document.head.appendChild(st);
+      document.getElementById('sup-app').innerHTML='';
+      var sc=document.createElement('script');sc.textContent=j.js;document.body.appendChild(sc);
+    }else if(j.e==='suspendu')msg('Ton accès est suspendu. Contacte ton accompagnateur.',true);
+    else if(j.e==='expire')msg('Ton accès a expiré. Contacte ton accompagnateur.',true);
+    else if(j.e==='trop')msg('Trop d\'essais. Réessaie dans quelques minutes.',true);
+    else{msg('Lien non reconnu. Vérifie que tu as copié le lien en entier.',true);if(!apercu)try{localStorage.removeItem(K)}catch(e){}}
+  }).finally(function(){clearTimeout(timer)}).catch(function(){msg('Connexion impossible. Vérifie ton réseau et réessaie.',true)});
+  }
+  go();
+})();
+</script></body></html>

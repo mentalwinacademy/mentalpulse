@@ -1,0 +1,3 @@
+pdf.js 4.10.38 (build « legacy »), Mozilla, licence Apache 2.0 (voir LICENSE).
+Sert à lire à l'écran les documents PDF déposés par l'accompagnant dans « Mes documents » (src/portals/coach-supervise/legacy/controller.js, supPdfView).
+Chargé seulement à l'ouverture d'un PDF. Ne pas modifier ces fichiers : les remplacer par une version officielle.

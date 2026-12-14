@@ -1,0 +1,84 @@
+/* Studio précis — shared, offline design tokens for every application entry.
+   Semantic colours remain independent from the workspace identity. */
+@media screen {
+  :root {
+    color-scheme: light;
+    --studio-canvas: #d6e0e6;
+    --studio-rail: #102e44;
+    --studio-bg: #d6e0e6;
+    --studio-soft: #cbd7df;
+    --studio-ink: #12202e;
+    --studio-muted: #4a5b6b;
+    --studio-line: #b0c0cb;
+    --studio-input: #8499a8;
+    --studio-blue: #163e9b;
+    --studio-blue-hover: #112f78;
+    --studio-blue-soft: #c3d1ee;
+    --studio-link: #163e9b;
+    --studio-on-blue: #ffffff;
+    --studio-focus: #163e9b;
+    --studio-danger: #ab2935;
+    --studio-danger-soft: #fff0f1;
+    --studio-success: #236442;
+    --studio-success-soft: #edf7f0;
+    /* Geometry shared by application entries; print and stimulus geometry stay independent. */
+    --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px;
+    --space-5:20px; --space-6:24px; --space-8:32px; --space-10:40px;
+    --space-12:48px; --space-16:64px;
+    --page-gutter:var(--space-4); --page-top:var(--space-6);
+    --section-gap:var(--space-6); --card-padding:var(--space-4);
+    --card-gap:var(--space-4); --field-gap:var(--space-4); --label-gap:var(--space-2);
+    --actions-gap:var(--space-2); --control-height:48px; --control-compact:44px;
+    --reading-width:820px; --workspace-width:1200px; --rail-width:268px;
+    --radius-control:8px; --radius-card:12px; --radius-dialog:16px;
+    --studio-radius:var(--radius-card);
+    --studio-sidebar:var(--rail-width);
+    --studio-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  }
+  @media(min-width:600px) { :root { --page-gutter:var(--space-6); --card-padding:var(--space-5); --section-gap:var(--space-8); } }
+  @media(min-width:1000px) { :root { --page-gutter:var(--space-8); --page-top:var(--space-8); --card-padding:var(--space-6); } }
+  :root[data-theme=dark] {
+    color-scheme: dark;
+    --studio-canvas: #101827;
+    --studio-rail: #0b2233; --studio-bg: #0e141a;
+    --studio-soft: #19253a;
+    --studio-ink: #edf2ff;
+    --studio-muted: #acbcd5;
+    --studio-line: #2d3c54;
+    --studio-input: #61738e;
+    --studio-blue: #3d66ee;
+    --studio-blue-hover: #3159da;
+    --studio-blue-soft: #202f50;
+    --studio-link: #adc4ff;
+    --studio-focus: #adc4ff;
+    --studio-danger: #ffb2b9;
+    --studio-danger-soft: #361f2c;
+    --studio-success: #96dbb4;
+    --studio-success-soft: #1b312d;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme=light]) {
+      color-scheme: dark;
+      --studio-canvas: #101827; --studio-rail: #0b2233; --studio-bg: #0e141a; --studio-soft: #19253a;
+      --studio-ink: #edf2ff; --studio-muted: #acbcd5; --studio-line: #2d3c54; --studio-input: #61738e;
+      --studio-blue: #3d66ee; --studio-blue-hover: #3159da; --studio-blue-soft: #202f50;
+      --studio-link: #adc4ff; --studio-focus: #adc4ff;
+      --studio-danger: #ffb2b9; --studio-danger-soft: #361f2c;
+      --studio-success: #96dbb4; --studio-success-soft: #1b312d;
+    }
+  }
+  :root, body, body.sp-super, body.sp-cab, body.sp-tests, #ent#ent {
+    --bg: var(--studio-bg); --surface: var(--studio-canvas); --surface2: var(--studio-soft);
+    --text: var(--studio-ink); --fg: var(--studio-ink); --muted: var(--studio-muted); --mut: var(--studio-muted);
+    --line: var(--studio-line); --line2: var(--studio-input); --ln: var(--studio-line);
+    --accent: var(--studio-blue); --accent-d: var(--studio-link); --accent-bg: var(--studio-blue-soft);
+    --accent-border: var(--studio-input); --primary: var(--studio-blue); --primary-d: var(--studio-blue-hover);
+    --primary-soft: var(--studio-blue-soft); --on-primary: var(--studio-on-blue); --link: var(--studio-link); --action: var(--studio-link);
+    --card: var(--studio-canvas); --inputborder: var(--studio-input);
+    --bad: var(--studio-danger); --bad-l: var(--studio-danger-soft); --bad-b: var(--studio-danger);
+    --ok: var(--studio-success); --ok-l: var(--studio-success-soft);
+    --r:var(--radius-card); --r-sm:var(--radius-control);
+    --shadow: 0 2px 6px rgb(18 33 59 / 5%);
+    --shadow-lg: 0 16px 48px rgb(18 33 59 / 16%);
+  }
+}

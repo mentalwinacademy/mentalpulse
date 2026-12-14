@@ -1,0 +1,5 @@
+{
+  "private": true,
+  "description": "Vérification des parcours destinataires ADN Win",
+  "devDependencies": {"playwright": "1.62.1"}
+}

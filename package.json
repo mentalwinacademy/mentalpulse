@@ -1,0 +1,32 @@
+{
+  "name": "adn-win",
+  "private": true,
+  "description": "ADN Win — application locale et portails de coaching",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "build": "python3 src/build.py",
+    "build:ui": "vite build",
+    "typecheck": "tsc --noEmit",
+    "test:architecture": "tsx --test tools/architecture.test.ts tools/access-api.test.ts tools/questionnaire-packages.test.ts",
+    "test:stripe": "node --test tools/stripe.test.js",
+    "check": "sh tools/check.sh",
+    "check:full": "sh tools/check.sh full",
+    "serve": "python3 -m http.server 4173 --bind 127.0.0.1 --directory public"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.2",
+    "acorn": "8.17.0",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vite": "8.3.5"
+  }
+}
