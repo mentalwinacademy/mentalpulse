@@ -2,10 +2,7 @@
   "name": "adn-win",
   "private": true,
   "description": "ADN Win — application locale et portails de coaching",
-  "engines": {
-    "node": ">=22.12"
-  },
-  "scripts": {
+"scripts": {
     "build": "echo 'Pre-built assets in public/, nothing to do'",
     "build:full": "python3 src/build.py",
     "build:ui": "vite build",
